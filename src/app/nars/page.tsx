@@ -7,9 +7,13 @@ const processSections = [
   {
     title: "Contexto",
     lead:
-      "Una pieza conceptual para presentar dos iconos de NARS en formatos sociales.",
+      "Tras estudiar la comunicación de NARS en redes sociales, junto con otros reels y animaciones de la marca, se definió una dirección visual centrada en transmitir la sensualidad y el lujo asociados a su identidad.",
     body:
-      "Proyecto ficticio de Motion Graphics para NARS Explicit Lipstick y Climax Mascara, concebido para formatos digitales de Stories y Feed. La propuesta combina modelado y animación 3D en Blender con simulaciones físicas, logotipo y tipografía animada en After Effects.",
+      "Como factor diferencial, ambos productos incorporan un cierre magnético. Esta característica se convirtió en el eje conceptual de la campaña, vinculando la seducción con las ideas de magnetismo y atracción.",
+    image: {
+      src: "/images/nars/contexto-nars.png",
+      alt: "Referencias visuales de sensualidad, lujo y magnetismo para la campaña de NARS",
+    },
   },
   {
     title: "Problema",
@@ -17,6 +21,17 @@ const processSections = [
       "¿Cómo utilizar el movimiento para despertar la atracción del público hacia el producto?",
     body:
       "La duración reducida y el consumo rápido de las plataformas exigían una imagen inmediata, pero también una revelación progresiva que evitase una presentación convencional.",
+  },
+  {
+    title: "Solución",
+    lead:
+      "La solución se articuló en dos reels para presentar Explicit Lipstick y Climax Mascara dentro de una nueva campaña digital de NARS.",
+    body:
+      "Los modelos de ambos productos se crearon y animaron en Blender. Ambas piezas siguieron una estructura narrativa común: revelación del producto, presentación de características, llamada a la acción y cierre de marca. Cada reel adaptó su ritmo y duración al formato, con 30 segundos para el labial y 15 segundos para la máscara.",
+    image: {
+      src: "/images/nars/phases.png",
+      alt: "Estructura temporal de los dos reels de la campaña de NARS",
+    },
   },
   {
     title: "Objetivo",
