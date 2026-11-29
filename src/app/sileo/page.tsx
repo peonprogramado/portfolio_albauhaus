@@ -22,6 +22,21 @@ const processSections = [
     body: (
       <div className="space-y-5">
         <div>
+          <h4 className="font-semibold text-black">
+            Planificación del proyecto
+          </h4>
+        </div>
+
+        <div className="w-full rounded-2xl">
+          <img
+            src="/images/sileo/pasosSileo.png"
+            alt="Planificación y fases de desarrollo del proyecto Sileo"
+            className="block h-auto w-full object-contain"
+            loading="lazy"
+          />
+        </div>
+
+        <div>
           <h4 className="font-semibold text-black">Identidad visual</h4>
           <p className="mt-2">
             El logotipo de Sileo está diseñado para transmitir una identidad{" "}
@@ -192,11 +207,14 @@ const processSections = [
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-2xl">
+        <div className="relative w-full rounded-2xl">
+          <span className="pointer-events-none absolute left-1/2 top-0 z-10 -translate-x-1/2 whitespace-nowrap text-sm font-semibold text-black sm:text-base">
+            Interfaz compleja
+          </span>
           <img
             src="/images/sileo/mercado2.png"
             alt="Análisis de aplicaciones de productividad y organización para Sileo"
-            className="block h-auto w-full"
+            className="block h-auto w-full object-contain"
             loading="lazy"
           />
         </div>
@@ -271,6 +289,21 @@ const processSections = [
     ),
   },
   {
+    title: "User persona",
+    lead:
+      "Se contemplaron personas usuarias neurodivergentes, con diversidad funcional o baja alfabetización digital que buscan incorporar rutinas estructuradas a su vida y encuentran las herramientas actuales complejas, poco adaptables o sobreestimulantes.",
+    body: (
+      <div className="w-full rounded-2xl">
+        <img
+          src="/images/sileo/user-persona.png"
+          alt="Perfiles de usuario de Sileo: Lucía, Javier y Antonio"
+          className="block h-auto w-full object-contain"
+          loading="lazy"
+        />
+      </div>
+    ),
+  },
+  {
     title: "Interacción",
     lead:
       "La interfaz guía de forma progresiva y ofrece control sin saturar de decisiones.",
@@ -310,6 +343,19 @@ const processSections = [
           , ofreciendo una experiencia lo más cómoda, personalizada y accesible
           posible.
         </p>
+
+        <div className="pt-3">
+          <h4 className="font-semibold text-black">
+            Implementación en React Native
+          </h4>
+          <p className="mt-2">
+            Al plantearse como un producto SaaS, el MVP de Sileo se desarrolla
+            en React Native. Aunque los componentes de interfaz no pueden
+            trasladarse directamente a la versión de escritorio, esta
+            arquitectura permite reutilizar parte de la lógica, los modelos de
+            datos y las reglas de negocio en su futura implementación con React.
+          </p>
+        </div>
 
         <div className="grid gap-4 pt-3">
           <div className="overflow-hidden rounded-2xl">
@@ -355,8 +401,8 @@ const processSections = [
         <div>
           <h4 className="font-semibold text-black">Concepto</h4>
           <p className="mt-2">
-            <strong className="font-semibold text-black">Ora</strong> es el
-            asistente de inteligencia artificial de Sileo, diseñado para
+            <strong className="font-semibold text-black">Ora</strong>{" "}
+            es el asistente de inteligencia artificial de Sileo, diseñado para
             acompañar y ayudar al usuario durante la organización y planificación
             de sus tareas. Su nombre proviene del latín <em>“Ora”</em>, relacionado
             con{" "}
@@ -425,10 +471,11 @@ const processSections = [
     lead: (
       <>
         A nivel técnico, Sileo plantea el uso de{" "}
-        <strong className="font-semibold text-black">Supabase</strong> como base
-        de datos y sistema de gestión de la información, junto con{" "}
-        <strong className="font-semibold text-black">Stripe</strong> para
-        gestionar los pagos y futuras suscripciones dentro de la plataforma.
+        <strong className="font-semibold text-black">Supabase</strong>{" "}
+        como base de datos y sistema de gestión de la información, junto con{" "}
+        <strong className="font-semibold text-black">Stripe</strong>{" "}
+        para gestionar los pagos y futuras suscripciones dentro de la
+        plataforma.
       </>
     ),
     body: (
@@ -452,7 +499,7 @@ const processSections = [
         </p>
 
         <div className="pt-8 md:pt-12">
-          <div className="w-full overflow-hidden rounded-2xl md:w-[88%] lg:w-[78%]">
+          <div className="w-full overflow-hidden rounded-2xl">
             <img
               src="/images/sileo/cronograma.png"
               alt="Cronograma de desarrollo y crecimiento de Sileo"
