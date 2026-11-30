@@ -144,9 +144,7 @@ export default function ProyectosPage() {
                     ? 'Figma Plugin'
                     : type
         )),
-        cursorLabel: project.id === 8
-            ? t('Ver caso de estudio', 'View case study')
-            : t('Ver proyecto', 'View project'),
+        cursorLabel: t('Ver proyecto', 'View project'),
     }));
 
     console.log('selectedFilters actual:', selectedFilters);
