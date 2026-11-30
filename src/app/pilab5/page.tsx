@@ -56,8 +56,8 @@ export default function PiLab5Page() {
       tags={["Inspirador", "Exploratorio"]}
       projectTitle="PiLab 5 - Gráficas publicitarias"
       caseMeta={{
-        role: "Diseñador gráfico y diseñador de movimiento",
-        roleEn: "Graphic designer and motion designer",
+        role: "Diseñador",
+        roleEn: "Designer",
         developmentTime: "—",
         developmentTimeEn: "—",
         tools: "Illustrator, Photoshop, After Effects",

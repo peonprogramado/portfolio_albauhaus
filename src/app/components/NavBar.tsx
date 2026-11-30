@@ -86,7 +86,7 @@ export default function NavBar() {
             const currentPath = window.location.pathname;
             const lightPages = [
                 "/proyectos", "/bisiona2026", "/nars", "/about", "/pilab5",
-                "/duneinfografia", "/scifiart", "/sileo",
+                "/duneinfografia", "/scifiart", "/sileo", "/eyecanvas",
             ];
 
             setIsWhiteBackground(

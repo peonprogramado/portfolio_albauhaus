@@ -13,6 +13,7 @@ import { useLanguage } from "../context/LanguageContext";
 
 const projectSequence = [
   { href: "/sileo", title: "Sileo App", titleEn: "Sileo App" },
+  { href: "/eyecanvas", title: "EyeCanvas", titleEn: "EyeCanvas" },
   { href: "/bisiona2026", title: "Bisiona", titleEn: "Bisiona" },
   { href: "/nars", title: "NARS", titleEn: "NARS" },
   {
@@ -46,6 +47,7 @@ type ProjectDetailLayoutProps = {
     compact?: boolean;
     image?: {
       src: string;
+      srcEn?: string;
       alt: string;
       caption?: ReactNode;
     };
@@ -66,7 +68,7 @@ export default function ProjectDetailLayout({
 }: ProjectDetailLayoutProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [activeProcessSection, setActiveProcessSection] = useState(0);
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const pathname = usePathname();
   const currentProjectIndex = projectSequence.findIndex(
     (project) => project.href === pathname,
@@ -332,7 +334,11 @@ export default function ProjectDetailLayout({
                         <div className="mt-4 w-full">
                           <div className="overflow-hidden rounded-[28px] bg-black/[0.025]">
                             <img
-                              src={section.image.src}
+                              src={
+                                language === "en" && section.image.srcEn
+                                  ? section.image.srcEn
+                                  : section.image.src
+                              }
                               alt={t(section.image.alt)}
                               className="block h-auto w-full"
                             />

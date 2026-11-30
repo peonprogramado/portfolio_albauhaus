@@ -30,6 +30,7 @@ const processSections = [
       "Los modelos de ambos productos se crearon y animaron en Blender. Ambas piezas siguieron una estructura narrativa común: revelación del producto, presentación de características, llamada a la acción y cierre de marca. Cada reel adaptó su ritmo y duración al formato, con 30 segundos para el labial y 15 segundos para la máscara.",
     image: {
       src: "/images/nars/phases.png",
+      srcEn: "/images/nars/phases_EN.jpeg",
       alt: "Estructura temporal de los dos reels de la campaña de NARS",
     },
   },
@@ -63,8 +64,8 @@ export default function NarsPage() {
       tags={["Sensorial", "Provocador", "3D"]}
       projectTitle="Gráficas animadas para redes sociales de la marca NARS"
       caseMeta={{
-        role: "Diseñador de movimiento y artista 3D",
-        roleEn: "Motion designer and 3D artist",
+        role: "Diseñador",
+        roleEn: "Designer",
         developmentTime: "3 semanas",
         developmentTimeEn: "3 weeks",
         tools: "Blender, After Effects",

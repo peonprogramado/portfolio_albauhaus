@@ -4,6 +4,89 @@ import React from "react";
 import Icon from "@mdi/react";
 import { mdiArrowRight } from "@mdi/js";
 import ProjectDetailLayout from "../components/ProjectDetailLayout";
+import { useLanguage } from "../context/LanguageContext";
+
+type LocalizedImageProps = Omit<
+  React.ImgHTMLAttributes<HTMLImageElement>,
+  "src"
+> & {
+  spanishSrc: string;
+  englishSrc: string;
+};
+
+function LocalizedImage({
+  spanishSrc,
+  englishSrc,
+  ...props
+}: LocalizedImageProps) {
+  const { language } = useLanguage();
+
+  return (
+    <img
+      {...props}
+      src={language === "en" ? englishSrc : spanishSrc}
+    />
+  );
+}
+
+type LocalizedVideoProps = React.VideoHTMLAttributes<HTMLVideoElement> & {
+  spanishSrc: string;
+  englishSrc: string;
+  spanishType?: string;
+  englishType?: string;
+  permanentlyMuted?: boolean;
+};
+
+function LocalizedVideo({
+  spanishSrc,
+  englishSrc,
+  spanishType = "video/mp4",
+  englishType = "video/mp4",
+  permanentlyMuted = false,
+  children,
+  muted,
+  onLoadedMetadata,
+  onVolumeChange,
+  ...props
+}: LocalizedVideoProps) {
+  const { language } = useLanguage();
+
+  const keepMuted = (video: HTMLVideoElement) => {
+    if (!permanentlyMuted) return;
+    if (!video.muted) video.muted = true;
+    if (video.volume !== 0) video.volume = 0;
+  };
+
+  return (
+    <video
+      key={language}
+      {...props}
+      muted={permanentlyMuted || muted}
+      onLoadedMetadata={(event) => {
+        keepMuted(event.currentTarget);
+        onLoadedMetadata?.(event);
+      }}
+      onVolumeChange={(event) => {
+        keepMuted(event.currentTarget);
+        onVolumeChange?.(event);
+      }}
+    >
+      <source
+        src={language === "en" ? englishSrc : spanishSrc}
+        type={language === "en" ? englishType : spanishType}
+      />
+      {children}
+    </video>
+  );
+}
+
+function PositioningTopLabel() {
+  const { language } = useLanguage();
+
+  if (language === "en") return null;
+
+  return <>Interfaz compleja</>;
+}
 
 const processSections = [
   {
@@ -28,8 +111,9 @@ const processSections = [
         </div>
 
         <div className="w-full rounded-2xl">
-          <img
-            src="/images/sileo/pasosSileo.png"
+          <LocalizedImage
+            spanishSrc="/images/sileo/pasosSileo.png"
+            englishSrc="/images/sileo/pasosSileo_EN.png"
             alt="Planificación y fases de desarrollo del proyecto Sileo"
             className="block h-auto w-full object-contain"
             loading="lazy"
@@ -64,21 +148,20 @@ const processSections = [
         </p>
 
         <div className="overflow-hidden rounded-2xl">
-          <video
+          <LocalizedVideo
+            spanishSrc="/images/sileo/Proyecto Convertir a MP4 - 23 de julio de 2026 a las 20.14.03.mp4"
+            englishSrc="/images/sileo/Identidad_visual_EN_1.mp4"
             className="block h-auto w-full"
             controls
             autoPlay
             muted
+            permanentlyMuted
             loop
             playsInline
             preload="metadata"
           >
-            <source
-              src="/images/sileo/Proyecto Convertir a MP4 - 23 de julio de 2026 a las 20.14.03.mp4"
-              type="video/mp4"
-            />
             Tu navegador no soporta el elemento de video.
-          </video>
+          </LocalizedVideo>
         </div>
 
         <div>
@@ -111,7 +194,10 @@ const processSections = [
         </p>
 
         <div className="overflow-hidden rounded-2xl">
-          <video
+          <LocalizedVideo
+            spanishSrc="/images/sileo/animacionespresentacion_2.mp4"
+            englishSrc="/images/sileo/animacionespresentacion_2_EN_transparente.webm"
+            englishType="video/webm"
             className="block h-auto w-full"
             controls
             autoPlay
@@ -120,12 +206,8 @@ const processSections = [
             playsInline
             preload="metadata"
           >
-            <source
-              src="/images/sileo/animacionespresentacion_2.mp4"
-              type="video/mp4"
-            />
             Tu navegador no soporta el elemento de video.
-          </video>
+          </LocalizedVideo>
         </div>
       </div>
     ),
@@ -209,10 +291,11 @@ const processSections = [
 
         <div className="relative w-full rounded-2xl">
           <span className="pointer-events-none absolute left-1/2 top-0 z-10 -translate-x-1/2 whitespace-nowrap text-sm font-semibold text-black sm:text-base">
-            Interfaz compleja
+            <PositioningTopLabel />
           </span>
-          <img
-            src="/images/sileo/mercado2.png"
+          <LocalizedImage
+            spanishSrc="/images/sileo/mercado2.png"
+            englishSrc="/images/sileo/posicionamiento_EN.png"
             alt="Análisis de aplicaciones de productividad y organización para Sileo"
             className="block h-auto w-full object-contain"
             loading="lazy"
@@ -237,8 +320,9 @@ const processSections = [
         </div>
 
         <div className="overflow-hidden rounded-2xl">
-          <img
-            src="/images/sileo/mercado.png"
+          <LocalizedImage
+            spanishSrc="/images/sileo/mercado.png"
+            englishSrc="/images/sileo/mercado_EN.png"
             alt="Resultados de las encuestas realizadas a usuarios de aplicaciones de productividad"
             className="block h-auto w-full"
             loading="lazy"
@@ -294,8 +378,9 @@ const processSections = [
       "Se contemplaron personas usuarias neurodivergentes, con diversidad funcional o baja alfabetización digital que buscan incorporar rutinas estructuradas a su vida y encuentran las herramientas actuales complejas, poco adaptables o sobreestimulantes.",
     body: (
       <div className="w-full rounded-2xl">
-        <img
-          src="/images/sileo/user-persona.png"
+        <LocalizedImage
+          spanishSrc="/images/sileo/user-persona.png"
+          englishSrc="/images/sileo/user-persona_EN.png"
           alt="Perfiles de usuario de Sileo: Lucía, Javier y Antonio"
           className="block h-auto w-full object-contain"
           loading="lazy"
@@ -374,7 +459,9 @@ const processSections = [
           </div>
 
           <div className="overflow-hidden rounded-2xl">
-            <video
+            <LocalizedVideo
+              spanishSrc="/images/sileo/features.mp4"
+              englishSrc="/images/sileo/features_EN_1.mp4"
               className="block h-auto w-full"
               controls
               autoPlay
@@ -383,9 +470,8 @@ const processSections = [
               playsInline
               preload="metadata"
             >
-              <source src="/images/sileo/features.mp4" type="video/mp4" />
               Tu navegador no soporta el elemento de video.
-            </video>
+            </LocalizedVideo>
           </div>
 
         </div>
@@ -450,7 +536,9 @@ const processSections = [
         </div>
 
         <div className="overflow-hidden rounded-2xl">
-          <video
+          <LocalizedVideo
+            spanishSrc="/images/sileo/allwriting.mp4"
+            englishSrc="/images/sileo/allwriting_EN_1.mp4"
             className="block h-auto w-full"
             controls
             autoPlay
@@ -459,9 +547,8 @@ const processSections = [
             playsInline
             preload="metadata"
           >
-            <source src="/images/sileo/allwriting.mp4" type="video/mp4" />
             Tu navegador no soporta el elemento de video.
-          </video>
+          </LocalizedVideo>
         </div>
       </div>
     ),
@@ -500,8 +587,9 @@ const processSections = [
 
         <div className="pt-8 md:pt-12">
           <div className="w-full overflow-hidden rounded-2xl">
-            <img
-              src="/images/sileo/cronograma.png"
+            <LocalizedImage
+              spanishSrc="/images/sileo/cronograma.png"
+              englishSrc="/images/sileo/cronograma_EN.png"
               alt="Cronograma de desarrollo y crecimiento de Sileo"
               className="block h-auto w-full"
             />
@@ -641,6 +729,14 @@ export default function SileoPage() {
           loop
           playsInline
           preload="metadata"
+          onLoadedMetadata={(event) => {
+            event.currentTarget.muted = true;
+            event.currentTarget.volume = 0;
+          }}
+          onVolumeChange={(event) => {
+            event.currentTarget.muted = true;
+            event.currentTarget.volume = 0;
+          }}
         >
           <source
             src="/images/sileo/Grabación de pantalla 2026-07-23 a las 19.09.11.mp4"

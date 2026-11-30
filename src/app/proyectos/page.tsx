@@ -228,11 +228,7 @@ export default function ProyectosPage() {
                 'noopener,noreferrer'
             );
         } else if (projectId === 8) {
-            window.open(
-                'https://medium.com/@albaantondesign/is-it-possible-to-adapt-a-collaborative-canvas-for-smart-glasses-b418c4311364?sharedUserId=albaantondesign',
-                '_blank',
-                'noopener,noreferrer'
-            );
+            router.push('/eyecanvas');
         } else if (projectId === 1) {
             router.push('/bisiona2026');
         } else if (projectId === 2) {
