@@ -10,8 +10,28 @@ const processSections = [
     title: "Contexto",
     lead:
       "Bisiona conecta cada año el entorno académico con la realidad profesional a través de conferencias, talleres y actividades en torno al diseño.",
-    body:
-      "Su novena edición plantea la oportunidad de crear una identidad vinculada directamente con la comunidad que da forma a la escuela: su alumnado.",
+    body: (
+      <div className="space-y-5">
+        <p>
+          Su novena edición plantea la oportunidad de crear una identidad
+          vinculada directamente con la comunidad que da forma a la escuela: su
+          alumnado.
+        </p>
+        <p>
+          Se comparó Bisiona con otros eventos regionales de diseño y se elaboró
+          una matriz de posicionamiento para definir los objetivos y el foco de
+          esta edición. El análisis permitió identificar cómo diferenciar el
+          encuentro dentro de su contexto y orientar la propuesta hacia una
+          identidad más cercana a la comunidad de la escuela.
+        </p>
+      </div>
+    ),
+    image: {
+      src: "/images/bisiona/matriz-posicionamiento-transparente.png",
+      srcEn: "/images/bisiona/matriz-posicionamiento-transparente_EN.png",
+      alt: "Matriz de posicionamiento de Bisiona frente a otros eventos de diseño",
+      transparent: true,
+    },
   },
   {
     title: "Problema",
@@ -33,21 +53,58 @@ const processSections = [
     lead:
       "El proceso parte del análisis de las distintas disciplinas que conviven en la escuela y de cómo su diversidad podía traducirse en un lenguaje visual común. Cada disciplina se representa mediante una variable del sistema, permitiendo generar resultados diferentes sin perder la coherencia de la identidad.",
     body: (
-      <>
-        Como parte de la exploración de la experiencia digital de Bisiona, se
-        diseñó en{" "}
-        <strong className="font-semibold text-black">
-          Figma un prototipo interactivo para la consulta del programa y la
-          reserva de entradas
-        </strong>
-        , explorando la arquitectura de información, los flujos de navegación y
-        la interacción con el evento.
-      </>
+      <div className="space-y-8">
+        <div>
+          <h4 className="font-semibold text-black">
+            Moodboard y eje creativo
+          </h4>
+          <p className="mt-2">
+            El moodboard permitió definir cinco ejes creativos: tipografía sans
+            serif neogrotesca, arte generativo, formas geométricas, tipografías
+            variables y repetición de elementos.
+          </p>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl">
+          <img
+            src="/images/bisiona/moodboard.png"
+            alt="Moodboard y eje creativo de la identidad de Bisiona"
+            className="block h-auto w-full"
+            loading="lazy"
+          />
+        </div>
+
+        <div>
+          <h4 className="font-semibold text-black">
+            Prototipado y desk research para la app de compra de entradas
+          </h4>
+          <p className="mt-2">
+            Para diseñar la app de compra de entradas se aplicó desk research,
+            analizando aplicaciones de eventos similares. Se comparó la
+            competencia directa e indirecta y se definió un benchmark basado en
+            la creatividad, la facilidad de uso, la reserva de asientos y la
+            localización del evento.
+          </p>
+          <p className="mt-4">
+            A partir de este análisis se realizaron wireframes de baja fidelidad
+            para definir las principales pantallas de la app. Posteriormente,
+            se diseñó en Figma un prototipo interactivo para consultar el
+            programa y reservar entradas, explorando la arquitectura de
+            información, los flujos de navegación y la interacción con el
+            evento.
+          </p>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl">
+          <img
+            src="/images/bisiona/wireframes.png"
+            alt="Wireframes del prototipo interactivo de Bisiona diseñado en Figma"
+            className="block h-auto w-full"
+            loading="lazy"
+          />
+        </div>
+      </div>
     ),
-    image: {
-      src: "/images/bisiona/wireframes.png",
-      alt: "Wireframes del prototipo interactivo de Bisiona diseñado en Figma",
-    },
   },
   {
     title: "Interacción",
@@ -81,12 +138,16 @@ const processSections = [
           <li>
             <strong className="font-semibold text-black">Comparte:</strong>{" "}
             publica tu creación bajo{" "}
-            <strong className="font-semibold text-black">#bisiona</strong> y
-            contribuye a la identidad colectiva del evento.
+            <span>#bisiona</span>{" "}
+            y contribuye a la identidad colectiva del evento.
           </li>
         </ul>
       </>
     ),
+    image: {
+      src: "/images/bisiona/bisionahashtag.png",
+      alt: "Aplicaciones de la identidad participativa de Bisiona bajo el hashtag bisiona",
+    },
   },
   {
     title: "Crea tu Bisiona",
@@ -96,6 +157,7 @@ const processSections = [
       "Herramienta interactiva y responsive desarrollada con HTML, CSS y JavaScript, que utiliza shaders para que el alumnado genere composiciones únicas modificando distintos parámetros visuales. El acceso se realiza mediante códigos QR generados con una herramienta propia en Python, evitando la dependencia de servicios externos.",
     image: {
       src: "/images/bisiona/bisionaexplicacion.png",
+      srcEn: "/images/bisiona/bision_en.png",
       alt: "Variaciones de la identidad de Bisiona para las disciplinas de la escuela",
     },
   },

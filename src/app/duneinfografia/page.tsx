@@ -10,6 +10,11 @@ const processSections = [
       "El proyecto nace como una infografía sobre el universo narrativo de Dune, combinando una estética inspirada en su imaginario retrofuturista con información extraída directamente de los guiones.",
     body:
       "Para construirla, se desarrolló un proceso propio de extracción, análisis y visualización de datos con Python, utilizando Matplotlib para representar gráficamente las relaciones y patrones encontrados.",
+    image: {
+      src: "/images/moodboarddune.png",
+      alt: "Moodboard visual del universo retrofuturista de Dune",
+      rounded: false,
+    },
   },
   {
     title: "Problema",

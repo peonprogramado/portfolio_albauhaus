@@ -50,6 +50,8 @@ type ProjectDetailLayoutProps = {
       srcEn?: string;
       alt: string;
       caption?: ReactNode;
+      transparent?: boolean;
+      rounded?: boolean;
     };
   }[];
   children: ReactNode;
@@ -332,7 +334,13 @@ export default function ProjectDetailLayout({
 
                       {section.image && (
                         <div className="mt-4 w-full">
-                          <div className="overflow-hidden rounded-[28px] bg-black/[0.025]">
+                          <div
+                            className={`overflow-hidden ${
+                              section.image.rounded === false ? "" : "rounded-[28px]"
+                            } ${
+                              section.image.transparent ? "" : "bg-black/[0.025]"
+                            }`}
+                          >
                             <img
                               src={
                                 language === "en" && section.image.srcEn
